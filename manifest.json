@@ -1,0 +1,27 @@
+
+{
+  "name": "La Tortillería",
+  "short_name": "Tortillería",
+  "description": "El reto diario de Gonzalo y David",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9eb",
+  "theme_color": "#ffd75e",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
