@@ -17,25 +17,23 @@ const achievements = [
   { eggs: 500, name: "LEYENDA ABSOLUTA", icon: "💎" }
 ];
 
-const defaultData = {
-  gonzalo: [],
-  david: []
-};
+const STORAGE_KEY = "tortilleriaPersonalData";
 
 let data;
 
 try {
-  data = JSON.parse(localStorage.getItem("tortilleriaData")) || defaultData;
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  data = Array.isArray(saved) ? saved : [];
 } catch {
-  data = defaultData;
+  data = [];
 }
 
 function saveData() {
-  localStorage.setItem("tortilleriaData", JSON.stringify(data));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-function eggs(profile) {
-  return data[profile].length * 2;
+function eggs() {
+  return data.length * 2;
 }
 
 function showToast(message) {
@@ -49,63 +47,57 @@ function showToast(message) {
   }, 2500);
 }
 
-function getNextAchievement(profile) {
-  const total = eggs(profile);
-  return achievements.find(a => a.eggs > total);
+function getNextAchievement() {
+  return achievements.find(a => a.eggs > eggs());
 }
 
 function updateHome() {
-  ["gonzalo", "david"].forEach(profile => {
-    const total = eggs(profile);
-    const next = getNextAchievement(profile);
+  const total = eggs();
+  const next = getNextAchievement();
 
-    document.getElementById(`eggs-${profile}`).textContent = total;
+  document.getElementById("eggs").textContent = total;
+  document.getElementById("next").textContent =
+    next ? `${next.eggs} huevos` : "¡Todos conseguidos!";
 
-    const nextText = next ? `${next.eggs} huevos` : "¡Todos conseguidos!";
-    document.getElementById(`next-${profile}`).textContent = nextText;
+  const previous = [...achievements]
+    .reverse()
+    .find(a => a.eggs <= total);
 
-    const previous = [...achievements]
-      .reverse()
-      .find(a => a.eggs <= total);
+  const previousEggs = previous ? previous.eggs : 0;
+  const target = next ? next.eggs : 500;
 
-    const previousEggs = previous ? previous.eggs : 0;
-    const target = next ? next.eggs : 500;
+  const progress = next
+    ? ((total - previousEggs) / (target - previousEggs)) * 100
+    : 100;
 
-    const progress = next
-      ? ((total - previousEggs) / (target - previousEggs)) * 100
-      : 100;
-
-    document.getElementById(`bar-${profile}`).style.width =
-      `${Math.min(100, Math.max(0, progress))}%`;
-  });
+  document.getElementById("bar").style.width =
+    `${Math.min(100, Math.max(0, progress))}%`;
 }
 
-function registerBreakfast(profile) {
+function registerBreakfast() {
   const today = new Date().toLocaleDateString("en-CA");
-
-  if (data[profile].includes(today)) {
+  
+  if (data.includes(today)) {
     showToast("¡Ya has registrado el desayuno de hoy! 🥚");
     return;
   }
 
-  const oldEggs = eggs(profile);
+  const oldEggs = eggs();
 
-  data[profile].push(today);
-  data[profile].sort();
+  data.push(today);
+  data.sort();
 
   saveData();
   updateHome();
 
-  const newEggs = eggs(profile);
+  const newEggs = eggs();
 
   const unlocked = achievements.filter(a =>
     a.eggs > oldEggs && a.eggs <= newEggs
   );
 
   if (unlocked.length > 0) {
-    unlocked.forEach(a => {
-      showToast(`🏆 ¡Logro desbloqueado: ${a.name}!`);
-    });
+    showToast(`🏆 ¡Logro desbloqueado: ${unlocked.map(a => a.name).join(", ")}!`);
   } else {
     showToast("🍳 ¡Desayuno registrado! +2 huevos");
   }
@@ -125,9 +117,9 @@ function navigate(page, button) {
   button.classList.add("active");
 }
 
-function showAchievements(profile) {
+function showAchievements() {
   const list = document.getElementById("achievement-list");
-  const total = eggs(profile);
+  const total = eggs();
 
   list.innerHTML = achievements.map(a => {
     const unlocked = total >= a.eggs;
@@ -143,7 +135,7 @@ function showAchievements(profile) {
   }).join("");
 }
 
-function showCalendar(profile) {
+function showCalendar() {
   const content = document.getElementById("calendar-content");
 
   const now = new Date();
@@ -152,7 +144,6 @@ function showCalendar(profile) {
 
   const firstDay = new Date(year, month, 1).getDay();
   const days = new Date(year, month + 1, 0).getDate();
-
   const offset = (firstDay + 6) % 7;
 
   let html = `
@@ -179,7 +170,7 @@ function showCalendar(profile) {
       String(day).padStart(2, "0")
     ].join("-");
 
-    const completed = data[profile].includes(date);
+    const completed = data.includes(date);
 
     html += `
       <div class="calendar-day ${completed ? "completed" : ""}">
@@ -189,14 +180,14 @@ function showCalendar(profile) {
   }
 
   html += "</div></div>";
-
   content.innerHTML = html;
 }
 
-function showStatistics(profile) {
+function showStatistics() {
   const content = document.getElementById("statistics-content");
-  const total = eggs(profile);
-  const days = data[profile].length;
+  const total = eggs();
+  const days = data.length;
+  const unlocked = achievements.filter(a => total >= a.eggs).length;
 
   content.innerHTML = `
     <div class="statistics-box">
@@ -209,15 +200,11 @@ function showStatistics(profile) {
       <div class="stat-number">${days} 🍳</div>
 
       <p class="stat-description">Logros conseguidos</p>
-      <div class="stat-number">
-        ${achievements.filter(a => total >= a.eggs).length}/15 🏆
-      </div>
+      <div class="stat-number">${unlocked}/15 🏆</div>
 
       <p class="stat-description">Porcentaje de colección completada</p>
       <div class="progress-bar">
-        <div style="width:${
-          achievements.filter(a => total >= a.eggs).length / 15 * 100
-        }%"></div>
+        <div style="width:${unlocked / 15 * 100}%"></div>
       </div>
     </div>
   `;
@@ -241,17 +228,18 @@ function exportData() {
 }
 
 function resetData() {
-  if (!confirm("¿Seguro que quieres borrar TODOS los datos?")) {
+  if (!confirm("¿Seguro que quieres borrar todos tus datos?")) {
     return;
   }
 
-  data = {
-    gonzalo: [],
-    david: []
-  };
+  data = [];
 
   saveData();
   updateHome();
+  showAchievements();
+  showCalendar();
+  showStatistics();
+
   showToast("Datos reiniciados");
   navigate("home", document.querySelector(".nav-button"));
 }
@@ -269,7 +257,6 @@ function updateDate() {
 
 updateDate();
 updateHome();
-showAchievements("gonzalo");
-showCalendar("gonzalo");
-showStatistics("gonzalo");
-
+showAchievements();
+showCalendar();
+showStatistics();
