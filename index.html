@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1c7">
+  <meta name="description" content="La Tortillería: nuestro reto diario">
+  <title>La Tortillería 🍳</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <span class="brand-icon">🍳</span>
+      <div>
+        <h1>LA TORTILLERÍA</h1>
+        <p>EL RETO DE LOS HUEVOS</p>
+      </div>
+    </div>
+    <div id="today"></div>
+  </header>
+
+  <main>
+
+    <section id="home" class="page active">
+      <div class="welcome">
+        <span>🌞</span>
+        <h2>¡Buenos días!</h2>
+        <p>Un desayuno más, un paso más.</p>
+      </div>
+
+      <div class="profiles">
+
+        <article class="profile-card gonzalo">
+          <div class="profile-top">
+            <span class="avatar">👨🏻</span>
+            <span class="profile-label">PERFIL 01</span>
+          </div>
+          <h2>Gonzalo Villalba Cabornero</h2>
+          <div class="egg-counter">
+            <span id="eggs-gonzalo">0</span>
+            <small>🥚 HUEVOS</small>
+          </div>
+          <div class="progress-info">
+            <span>Próximo logro</span>
+            <span id="next-gonzalo">2 huevos</span>
+          </div>
+          <div class="progress-bar">
+            <div id="bar-gonzalo"></div>
+          </div>
+          <button class="register-button" onclick="registerBreakfast('gonzalo')">
+            🍳 REGISTRAR DESAYUNO
+          </button>
+          <p class="small-info">+2 huevos por desayuno</p>
+        </article>
+
+        <article class="profile-card david">
+          <div class="profile-top">
+            <span class="avatar">👨🏻</span>
+            <span class="profile-label">PERFIL 02</span>
+          </div>
+          <h2>David Villalba Gil</h2>
+          <div class="egg-counter">
+            <span id="eggs-david">0</span>
+            <small>🥚 HUEVOS</small>
+          </div>
+          <div class="progress-info">
+            <span>Próximo logro</span>
+            <span id="next-david">2 huevos</span>
+          </div>
+          <div class="progress-bar">
+            <div id="bar-david"></div>
+          </div>
+          <button class="register-button" onclick="registerBreakfast('david')">
+            🍳 REGISTRAR DESAYUNO
+          </button>
+          <p class="small-info">+2 huevos por desayuno</p>
+        </article>
+
+      </div>
+
+      <div class="daily-message">
+        🥚 ¡La aventura de la tortilla continúa!
+      </div>
+    </section>
+
+    <section id="achievements" class="page">
+      <div class="section-heading">
+        <span>🏆</span>
+        <h2>La colección de logros</h2>
+        <p>¡Consigue los 15 logros!</p>
+      </div>
+      <div class="achievement-profile">
+        <button onclick="showAchievements('gonzalo')">Gonzalo</button>
+        <button onclick="showAchievements('david')">David</button>
+      </div>
+      <div id="achievement-list" class="achievement-grid"></div>
+    </section>
+
+    <section id="calendar" class="page">
+      <div class="section-heading">
+        <span>📅</span>
+        <h2>Calendario</h2>
+        <p>Vuestros desayunos registrados.</p>
+      </div>
+      <div class="calendar-profile">
+        <button onclick="showCalendar('gonzalo')">Gonzalo</button>
+        <button onclick="showCalendar('david')">David</button>
+      </div>
+      <div id="calendar-content"></div>
+    </section>
+
+    <section id="statistics" class="page">
+      <div class="section-heading">
+        <span>📊</span>
+        <h2>Estadísticas</h2>
+        <p>Descubre vuestra evolución individual.</p>
+      </div>
+      <div class="statistics-profile">
+        <button onclick="showStatistics('gonzalo')">Gonzalo</button>
+        <button onclick="showStatistics('david')">David</button>
+      </div>
+      <div id="statistics-content"></div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="section-heading">
+        <span>⚙️</span>
+        <h2>Configuración</h2>
+        <p>Personaliza La Tortillería.</p>
+      </div>
+      <div class="settings-card">
+        <h3>🍳 La Tortillería</h3>
+        <p>Versión 1.0</p>
+        <hr>
+        <h3>🥚 Registro de desayunos</h3>
+        <p>Cada desayuno registrado suma 2 huevos.</p>
+        <hr>
+        <button onclick="exportData()">📥 Exportar datos</button>
+        <button class="danger" onclick="resetData()">🗑️ Borrar todos los datos</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-button active" onclick="navigate('home',this)">
+      <span>🏠</span><small>Inicio</small>
+    </button>
+    <button class="nav-button" onclick="navigate('achievements',this)">
+      <span>🏆</span><small>Logros</small>
+    </button>
+    <button class="nav-button" onclick="navigate('calendar',this)">
+      <span>📅</span><small>Calendario</small>
+    </button>
+    <button class="nav-button" onclick="navigate('statistics',this)">
+      <span>📊</span><small>Estadísticas</small>
+    </button>
+    <button class="nav-button" onclick="navigate('settings',this)">
+      <span>⚙️</span><small>Ajustes</small>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
