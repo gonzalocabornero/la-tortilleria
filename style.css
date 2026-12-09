@@ -128,13 +128,7 @@ main {
   font-size: 14px;
 }
 
-/* PERFILES */
-
-.profiles {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+/* TARJETA PRINCIPAL */
 
 .profile-card {
   background: var(--white);
@@ -153,14 +147,7 @@ main {
   top: 0;
   left: 0;
   right: 0;
-}
-
-.gonzalo::before {
   background: linear-gradient(90deg, #f8cb4f, #f3a12c);
-}
-
-.david::before {
-  background: linear-gradient(90deg, #f5a85b, #ed7c44);
 }
 
 .profile-top {
@@ -189,7 +176,7 @@ main {
 }
 
 .profile-card h2 {
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 900;
   margin-top: 15px;
 }
@@ -200,7 +187,7 @@ main {
   background: #fff9e9;
   border-radius: 20px;
   margin: 18px 0;
-  padding: 18px;
+  padding: 22px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -208,7 +195,7 @@ main {
 }
 
 .egg-counter span {
-  font-size: 54px;
+  font-size: 58px;
   line-height: 1.1;
   font-weight: 900;
   color: #e6a327;
@@ -259,7 +246,7 @@ main {
   width: 100%;
   padding: 17px 10px;
   border-radius: 15px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   margin-top: 20px;
   box-shadow: 0 5px 12px #e6ad3b40;
@@ -309,27 +296,6 @@ main {
 .section-heading p {
   color: var(--muted);
   font-size: 13px;
-}
-
-/* BOTONES DE PERFILES */
-
-.achievement-profile,
-.calendar-profile,
-.statistics-profile {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.achievement-profile button,
-.calendar-profile button,
-.statistics-profile button {
-  flex: 1;
-  padding: 13px;
-  background: #ffe9aa;
-  color: #76521c;
-  border-radius: 13px;
-  font-weight: 900;
 }
 
 /* LOGROS */
@@ -522,15 +488,14 @@ main {
   transform: translate(-50%, 0);
 }
 
-/* PANTALLAS GRANDES */
+/* MÓVILES Y TABLETS */
 
 @media (min-width: 600px) {
-  .profiles {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  main {
+    max-width: 650px;
   }
 
-  .profile-card h2 {
-    min-height: 42px;
+  .profile-card {
+    padding: 28px;
   }
 }
